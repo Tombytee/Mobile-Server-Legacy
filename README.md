@@ -1,4 +1,4 @@
-<p align="center">
+ <p align="center">
   <img src="Android/src/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="Mobile Server App Icon" width="112" />
 </p>
 
@@ -6,7 +6,7 @@
 
 <p align="center">
   Turn your Android 10+ phone into a private, offline-capable, OpenAI-compatible local AI server.<br />
-  Fork maintained by <strong>Shubham Kumar Prusty</strong> (<a href="https://github.com/TomBytee">@TomBytee</a>) · <a href="https://github.com/tombytee-lab/ai-server-note7s-build">tombytee-lab/ai-server-note7s-build</a>
+  Fork maintained by <strong>Subham Kumar Prusty</strong> (<a href="https://github.com/Tombytee">@Tombytee</a>) · <a href="https://github.com/tombytee-lab/ai-server-note7s-build">tombytee-lab/ai-server-note7s-build</a>
 </p>
 
 <p align="center">
@@ -18,9 +18,29 @@
 
 ---
 
+## 🎥 Watch the Setup & Demo Video
+
+Watch the complete setup guide and live demonstration to see how to turn your Android phone into a local AI server.
+
+[**▶ Watch the Setup & Demo Video**](https://youtu.be/9Dh3kKWFFjg)
+
+---
+
+## 💻 Web App Demo
+
+Want to test it out without writing any code? We have hosted a sleek, glassmorphism-styled web interface for you!
+
+🌐 [**Try the Live Web App Demo**](https://mobile-server-app.web.app/)
+
+Just open the link, paste in your phone's Cloudflare or Ngrok tunnel URL, and start chatting instantly!
+
+(The source code for this web app is also available in the `webapp-demo` folder).
+
+---
+
 ## About This Fork
 
-This repository is an Android 10 (API 29) compatibility fork of [`techjarves/mobile-server`](https://github.com/techjarves/mobile-server) (which itself builds on [`google-ai-edge/gallery`](https://github.com/google-ai-edge/gallery)), adapted and maintained by **Shubham Kumar Prusty** (`@TomBytee`) specifically to install and run reliably on older 64-bit devices such as the **Redmi Note 7S** (Snapdragon 660, Android 10, 4 GB RAM, 64 GB storage).
+This repository is an Android 10 (API 29) compatibility fork of [`techjarves/mobile-server`](https://github.com/techjarves/mobile-server) (which itself builds on [`google-ai-edge/gallery`](https://github.com/google-ai-edge/gallery)), adapted and maintained by **Subham Kumar Prusty** (`@Tombytee`) specifically to install and run reliably on older 64-bit devices such as the **Redmi Note 7S** (Snapdragon 660, Android 10, 4 GB RAM, 64 GB storage).
 
 Upstream builds required Android 12 (`minSdk = 31`), preventing installation on Android 10 devices and hitting `POST_NOTIFICATIONS` issues on Android 10–12. All core features and upstream functionality remain intact.
 
@@ -81,6 +101,7 @@ Grab the pre-built APK from the [latest release (`v1.0.12-note7s-android10`)](ht
 ## Build from Source
 
 ### Prerequisites
+
 - Android SDK 35 (`compileSdk = 35`, `minSdk = 29`, `targetSdk = 35`)
 - JDK 17–21 (CI uses Temurin JDK 21)
 
@@ -100,6 +121,7 @@ Android/src/app/build/outputs/apk/release/
 ```
 
 ### Android Studio
+
 1. Open the `Android/src` folder in Android Studio.
 2. Sync Gradle and build the `debug` or `release` variant.
 
@@ -109,8 +131,8 @@ See [Android/README.md](Android/README.md) and [DEVELOPMENT.md](DEVELOPMENT.md) 
 
 ## Maintainer & Credits
 
-- **Fork Maintainer (Android 10 / Redmi Note 7S edition):** **Shubham Kumar Prusty**
-  - GitHub / Social: **@TomBytee** ([github.com/TomBytee](https://github.com/TomBytee))
+- **Fork Maintainer (Android 10 / Redmi Note 7S edition):** **Subham Kumar Prusty**
+  - Official GitHub Account: **[@Tombytee](https://github.com/Tombytee)**
   - Repository: [tombytee-lab/ai-server-note7s-build](https://github.com/tombytee-lab/ai-server-note7s-build)
 - **Upstream Fork:** [`techjarves/mobile-server`](https://github.com/techjarves/mobile-server) — built-in Ktor OpenAI-compatible server, Cloudflare/ngrok tunnel integration, and ABI split setup.
 - **Original Project:** [`google-ai-edge/gallery`](https://github.com/google-ai-edge/gallery) by Google LLC — original Android app architecture and LiteRT-LM on-device inference UI.
