@@ -1,12 +1,12 @@
- <p align="center">
+<p align="center">
   <img src="Android/src/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="Mobile Server App Icon" width="112" />
 </p>
 
-<h1 align="center">Mobile Server — Android 10 / Redmi Note 7S Edition</h1>
+<h1 align="center">Mobile Server — Android 10 Edition</h1>
 
 <p align="center">
   Turn your Android 10+ phone into a private, offline-capable, OpenAI-compatible local AI server.<br />
-  Fork maintained by <strong>Subham Kumar Prusty</strong> (<a href="https://github.com/Tombytee">@Tombytee</a>) · <a href="https://github.com/tombytee-lab/ai-server-note7s-build">tombytee-lab/ai-server-note7s-build</a>
+  Fork maintained by <strong>Subham Kumar Prusty</strong> (<a href="https://github.com/TomBytee">@TomBytee</a>) · <a href="https://github.com/tombytee-lab/ai-server-note7s-build">tombytee-lab/ai-server-note7s-build</a>
 </p>
 
 <p align="center">
@@ -40,7 +40,7 @@ Just open the link, paste in your phone's Cloudflare or Ngrok tunnel URL, and st
 
 ## About This Fork
 
-This repository is an Android 10 (API 29) compatibility fork of [`techjarves/mobile-server`](https://github.com/techjarves/mobile-server) (which itself builds on [`google-ai-edge/gallery`](https://github.com/google-ai-edge/gallery)), adapted and maintained by **Subham Kumar Prusty** (`@Tombytee`) specifically to install and run reliably on older 64-bit devices such as the **Redmi Note 7S** (Snapdragon 660, Android 10, 4 GB RAM, 64 GB storage).
+This repository is an Android 10 (API 29) compatibility fork of [`techjarves/mobile-server`](https://github.com/techjarves/mobile-server) (which itself builds on [`google-ai-edge/gallery`](https://github.com/google-ai-edge/gallery)), adapted and maintained by **Subham Kumar Prusty** (`@TomBytee`) specifically to install and run reliably on older 64-bit Android 10 devices (4 GB RAM, 64 GB storage).
 
 Upstream builds required Android 12 (`minSdk = 31`), preventing installation on Android 10 devices and hitting `POST_NOTIFICATIONS` issues on Android 10–12. All core features and upstream functionality remain intact.
 
@@ -62,16 +62,16 @@ Grab the pre-built APK from the [latest release (`v1.0.12-note7s-android10`)](ht
 
 | APK | Size | Recommended For |
 |-----|------|-----------------|
-| **[app-arm64-v8a-release.apk](https://github.com/tombytee-lab/ai-server-note7s-build/releases/download/v1.0.12-note7s-android10/app-arm64-v8a-release.apk)** | ~69 MB | **Redmi Note 7S** & other 64-bit ARM (`arm64-v8a`) Android 10+ phones |
+| **[app-arm64-v8a-release.apk](https://github.com/tombytee-lab/ai-server-note7s-build/releases/download/v1.0.12-note7s-android10/app-arm64-v8a-release.apk)** | ~69 MB | 64-bit ARM (`arm64-v8a`) Android 10+ phones |
 | [app-universal-release.apk](https://github.com/tombytee-lab/ai-server-note7s-build/releases/download/v1.0.12-note7s-android10/app-universal-release.apk) | ~79 MB | Fallback universal APK for all ABIs |
 
-> **Tip:** Both `libcloudflared.so` and `libngrok.so` are packaged for `arm64-v8a`, so `app-arm64-v8a-release.apk` is the recommended download for Redmi Note 7S.
+> **Tip:** Both `libcloudflared.so` and `libngrok.so` are packaged for `arm64-v8a`, so `app-arm64-v8a-release.apk` is the recommended download for Android 10 phones.
 >
 > *Note: The refreshed flat launcher icon in `main` is included in CI builds created after `v1.0.12-note7s-android10`.*
 
 ---
 
-## What Was Fixed for Android 10 (Redmi Note 7S)
+## What Was Fixed for Android 10
 
 - Lowered `minSdk` / `android:minSdkVersion` from **31 (Android 12)** to **29 (Android 10)** in `build.gradle.kts`, main `AndroidManifest.xml`, and `worker/AndroidManifest.xml`.
 - Fixed `checkNotificationPermissionAndStartDownload` in `Utils.kt` so model downloads start immediately on Android 10–12 instead of silently exiting on the `POST_NOTIFICATIONS` check.
@@ -82,10 +82,10 @@ Grab the pre-built APK from the [latest release (`v1.0.12-note7s-android10`)](ht
 
 ---
 
-## Tips for Redmi Note 7S (4 GB RAM / 64 GB Storage)
+## Tips for Android 10 Devices (4 GB RAM / 64 GB Storage)
 
 - **Choose smaller quantized models:** Prefer **Gemma3-1B-IT q4** (~555 MB download, ~2 GB peak RAM) over larger 3B–4B models to avoid low-memory kills.
-- **GPU vs CPU backend:** If a model fails to initialize on the Adreno 512 GPU backend, switch its accelerator to **CPU** in the model settings.
+- **GPU vs CPU backend:** If a model fails to initialize on the GPU backend, switch its accelerator to **CPU** in the model settings.
 - **Watch free storage:** Keep a few GB free for model weights and temporary download files.
 
 ---
@@ -108,39 +108,7 @@ Grab the pre-built APK from the [latest release (`v1.0.12-note7s-android10`)](ht
 ### Command Line
 
 ```bash
-git clone https://github.com/tombytee-lab/ai-server-note7s-build.git
+git clone [https://github.com/tombytee-lab/ai-server-note7s-build.git](https://github.com/tombytee-lab/ai-server-note7s-build.git)
 cd ai-server-note7s-build/Android/src
 chmod +x gradlew
 ./gradlew :app:assembleRelease
-```
-
-Split APKs are written to:
-
-```text
-Android/src/app/build/outputs/apk/release/
-```
-
-### Android Studio
-
-1. Open the `Android/src` folder in Android Studio.
-2. Sync Gradle and build the `debug` or `release` variant.
-
-See [Android/README.md](Android/README.md) and [DEVELOPMENT.md](DEVELOPMENT.md) for additional notes.
-
----
-
-## Maintainer & Credits
-
-- **Fork Maintainer (Android 10 / Redmi Note 7S edition):** **Subham Kumar Prusty**
-  - Official GitHub Account: **[@Tombytee](https://github.com/Tombytee)**
-  - Repository: [tombytee-lab/ai-server-note7s-build](https://github.com/tombytee-lab/ai-server-note7s-build)
-- **Upstream Fork:** [`techjarves/mobile-server`](https://github.com/techjarves/mobile-server) — built-in Ktor OpenAI-compatible server, Cloudflare/ngrok tunnel integration, and ABI split setup.
-- **Original Project:** [`google-ai-edge/gallery`](https://github.com/google-ai-edge/gallery) by Google LLC — original Android app architecture and LiteRT-LM on-device inference UI.
-
-See [NOTICE](NOTICE) for full attribution details.
-
----
-
-## License
-
-Licensed under the **Apache License, Version 2.0**. See [LICENSE](LICENSE) for details.
